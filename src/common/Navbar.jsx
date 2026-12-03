@@ -139,7 +139,7 @@ export default function Navbar() {
           to="/about/talktoourteam"
           className="hidden items-center gap-3 rounded-full bg-gradient-to-r from-[#D71945] to-[#B90E38] px-6 py-4 text-sm font-bold text-white shadow-lg shadow-rose-900/15 transition-all duration-300 hover:-translate-y-1 hover:shadow-xl md:flex"
         >
-          Talk to our team
+          Let's Connect
 
           <ArrowUpRight size={18} />
         </Link>
