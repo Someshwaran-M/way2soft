@@ -107,10 +107,10 @@ export default function Footer() {
 
             <Link to="/" className="inline-flex items-center">
               <img
-                src="/logo-bg.png"
-                alt="Way 2 Soft"
-                className="h-16 w-auto object-contain"
-              />
+  src="/logo.png"
+  alt="Way 2 Soft"
+  className="h-20 w-auto rounded-xl object-contain"
+/>
             </Link>
 
             <p className="mt-7 max-w-sm text-[14px] leading-8 text-slate-400">
