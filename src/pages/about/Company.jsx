@@ -12,6 +12,7 @@ import {
   CheckCircle2,
   BriefcaseBusiness,
 } from 'lucide-react'
+import HomeCTA from '../../components/HomeCTA'
 
 const values = [
   {
@@ -455,41 +456,7 @@ export default function Company() {
         </div>
       </section>
 
-      {/* CTA */}
-      <section className="bg-[#101B32] px-6 py-20 text-center text-white">
-        <div className="mx-auto max-w-3xl">
-
-          <span className="text-sm font-bold uppercase tracking-[0.2em] text-[#E54B6B]">
-            Connect With Us
-          </span>
-
-          <h2 className="mt-4 text-3xl font-bold md:text-4xl">
-            Let's shape better property experiences.
-          </h2>
-
-          <p className="mt-5 leading-7 text-white/60">
-            Discover the Way 2 Soft platform and explore a connected
-            approach to property technology.
-          </p>
-
-          <div className="mt-8 flex flex-wrap justify-center gap-4">
-            <Link
-              to="/platform"
-              className="rounded-xl bg-[#C8103E] px-7 py-4 font-semibold text-white transition hover:bg-[#A80D34]"
-            >
-              Explore Platform
-            </Link>
-
-            <Link
-              to="/about/contact"
-              className="rounded-xl border border-white/20 px-7 py-4 font-semibold text-white transition hover:bg-white/10"
-            >
-              Contact Us
-            </Link>
-          </div>
-        </div>
-      </section>
-
+      <HomeCTA />
     </main>
   )
 }

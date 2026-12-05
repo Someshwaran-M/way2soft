@@ -1,6 +1,5 @@
 import {
   ArrowUpRight,
-  ArrowRight,
   Mail,
   Phone,
   MapPin,
@@ -10,59 +9,85 @@ import {
   Twitter,
   Send,
   Globe,
-  ShieldCheck
-} from 'lucide-react'
+  ShieldCheck,
+} from "lucide-react";
 
-import { Link } from 'react-router-dom'
-import { useState } from 'react'
+import { Link } from "react-router-dom";
+import { useState } from "react";
 
 const footerLinks = [
   {
-    title: 'Platform',
+    title: "Home",
     links: [
-      { name: 'Platform Overview', path: '/platform' },
-      { name: 'Features', path: '/platform/features' },
-      { name: 'How It Works', path: '/platform/how-it-works' },
+      { name: "Overview", path: "/" },
     ],
   },
   {
-    title: 'Solutions',
+    title: "About",
     links: [
-      { name: 'For Tenants', path: '/solutions/tenants' },
-      { name: 'For Landlords', path: '/solutions/landlords' },
-      { name: 'For Agents', path: '/solutions/agents' },
+      { name: "Company", path: "/about/company" },
     ],
   },
   {
-    title: 'Applications',
+    title: "Solutions",
     links: [
-      { name: 'Rental Management', path: '/applications/rental-management' },
-      { name: 'Property Sales', path: '/applications/property-sales' },
-      { name: 'Property Bidding', path: '/applications/bidding' },
+      { name: "All Solutions", path: "/solutions/solutions" },
     ],
   },
   {
-    title: 'Resources',
+    title: "Platform",
     links: [
-      { name: 'Help Centre', path: '/resources/help-centre' },
-      { name: 'FAQs', path: '/resources/faqs' },
-      { name: 'Guides', path: '/resources/guides' },
+      { name: "Platform Overview", path: "/platform#platform-overview" },
+      { name: "Features", path: "/platform#features" },
+      { name: "How It Works", path: "/platform#how-it-works" },
     ],
   },
-]
+  {
+    title: "Applications",
+    links: [
+      {
+        name: "Tenant Onboarding & Verification",
+        path: "/applications#tenant-onboarding",
+      },
+      {
+        name: "Document Management & E-Signing",
+        path: "/applications#document-management",
+      },
+      {
+        name: "AI-Powered Home Rental Portal",
+        path: "/applications#home-rental-portal",
+      },
+      {
+        name: "House Sales Portal & Buyer CRM",
+        path: "/applications#house-sales-crm",
+      },
+      {
+        name: "Licensed Property Bidding Portal",
+        path: "/applications#property-bidding",
+      },
+    ],
+  },
+  {
+    title: "Resources",
+    links: [
+      { name: "Help Center", path: "/resources/help-center" },
+      { name: "FAQs", path: "/resources/faqs" },
+      { name: "Guides", path: "/resources/guides" },
+    ],
+  },
+];
 
 export default function Footer() {
-  const [email, setEmail] = useState('')
+  const [email, setEmail] = useState("");
 
   const handleSubscribe = (e) => {
-    e.preventDefault()
+    e.preventDefault();
 
-    if (!email.trim()) return
+    if (!email.trim()) return;
 
-    alert('Thank you for subscribing!')
-
-    setEmail('')
-  }
+    alert("Thank you for subscribing!");
+    setEmail("");
+  };
 
   return (
     <footer className="relative overflow-hidden bg-[#101B32] text-white">
@@ -78,7 +103,7 @@ export default function Footer() {
         <div className="grid gap-12 border-b border-white/10 pb-16 lg:grid-cols-12">
 
           {/* BRAND */}
-          <div className="lg:col-span-4">
+          <div className="lg:col-span-3">
 
             <Link to="/" className="inline-flex items-center">
               <img
@@ -96,12 +121,11 @@ export default function Footer() {
 
             {/* SOCIAL LINKS */}
             <div className="mt-8 flex items-center gap-3">
-
               {[
-                { icon: Linkedin, href: '#', label: 'LinkedIn' },
-                { icon: Instagram, href: '#', label: 'Instagram' },
-                { icon: Facebook, href: '#', label: 'Facebook' },
-                { icon: Twitter, href: '#', label: 'Twitter' },
+                { icon: Linkedin, href: "#", label: "LinkedIn" },
+                { icon: Instagram, href: "#", label: "Instagram" },
+                { icon: Facebook, href: "#", label: "Facebook" },
+                { icon: Twitter, href: "#", label: "Twitter" },
               ].map(({ icon: Icon, href, label }) => (
                 <a
                   key={label}
@@ -112,18 +136,17 @@ export default function Footer() {
                   <Icon size={18} />
                 </a>
               ))}
-
             </div>
 
           </div>
 
-          {/* NAVIGATION LINKS */}
-          <div className="grid grid-cols-2 gap-8 sm:grid-cols-4 lg:col-span-5">
+          {/* FOOTER NAVIGATION */}
+          <div className="grid grid-cols-2 gap-x-8 gap-y-10 sm:grid-cols-3 lg:col-span-6">
 
             {footerLinks.map((section) => (
               <div key={section.title}>
 
-                <h3 className="mb-7 text-sm font-bold tracking-wide text-white">
+                <h3 className="mb-6 text-sm font-bold tracking-wide text-white">
                   {section.title}
                 </h3>
 
@@ -133,13 +156,13 @@ export default function Footer() {
                     <li key={link.path}>
                       <Link
                         to={link.path}
-                        className="group inline-flex items-center gap-1 text-[13px] text-slate-400 transition-colors duration-300 hover:text-[#F04468]"
+                        className="group inline-flex items-start gap-1 text-[13px] leading-6 text-slate-400 transition-colors duration-300 hover:text-[#F04468]"
                       >
-                        {link.name}
+                        <span>{link.name}</span>
 
                         <ArrowUpRight
                           size={12}
-                          className="opacity-0 transition-all group-hover:translate-x-0.5 group-hover:-translate-y-0.5 group-hover:opacity-100"
+                          className="mt-1 shrink-0 opacity-0 transition-all group-hover:translate-x-0.5 group-hover:-translate-y-0.5 group-hover:opacity-100"
                         />
                       </Link>
                     </li>
@@ -196,82 +219,10 @@ export default function Footer() {
 
         </div>
 
-        {/* NEWSLETTER SECTION */}
-        <div className="grid gap-8 border-b border-white/10 py-12 md:grid-cols-2 md:items-center">
-
-          <div>
-            <span className="text-xs font-bold uppercase tracking-[3px] text-[#F04468]">
-              Stay Connected
-            </span>
-
-            <h3 className="mt-3 text-2xl font-bold text-white md:text-3xl">
-              Insights for a smarter property future.
-            </h3>
-
-            <p className="mt-3 text-sm leading-7 text-slate-400">
-              Get updates, product news and property technology insights.
-            </p>
-          </div>
-
-          <form
-            onSubmit={handleSubscribe}
-            className="flex flex-col gap-3 sm:flex-row"
-          >
-
-            <div className="flex flex-1 items-center gap-3 rounded-full border border-white/10 bg-white/5 px-5 py-4 focus-within:border-[#C8103E]">
-
-              <Mail size={18} className="shrink-0 text-slate-400" />
-
-              <input
-                type="email"
-                required
-                value={email}
-                onChange={(e) => setEmail(e.target.value)}
-                placeholder="Enter your email address"
-                className="w-full bg-transparent text-sm text-white outline-none placeholder:text-slate-500"
-              />
-
-            </div>
-
-            <button
-              type="submit"
-              className="flex items-center justify-center gap-3 rounded-full bg-[#C8103E] px-7 py-4 text-sm font-bold text-white transition-all hover:bg-[#E31846]"
-            >
-              Subscribe
-              <Send size={16} />
-            </button>
-
-          </form>
-
-        </div>
+       
 
         {/* TRUST SECTION */}
-        <div className="flex flex-col items-center justify-between gap-5 border-b border-white/10 py-8 sm:flex-row">
-
-          <div className="flex items-center gap-3">
-
-            <div className="flex h-10 w-10 items-center justify-center rounded-full bg-white/5 text-[#F04468]">
-              <ShieldCheck size={21} />
-            </div>
-
-            <div>
-              <p className="text-xs font-bold text-white">
-                Built Around Trust & Security
-              </p>
-
-              <p className="mt-1 text-[11px] text-slate-500">
-                A connected property technology ecosystem.
-              </p>
-            </div>
-
-          </div>
-
-          <div className="flex items-center gap-2 text-xs text-slate-400">
-            <Globe size={16} className="text-[#F04468]" />
-            Connecting Property. Simplifying Experiences.
-          </div>
-
-        </div>
+     
 
         {/* BOTTOM FOOTER */}
         <div className="flex flex-col items-center justify-between gap-5 py-7 text-center sm:flex-row sm:text-left">
@@ -308,7 +259,6 @@ export default function Footer() {
         </div>
 
       </div>
-
     </footer>
-  )
+  );
 }

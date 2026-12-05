@@ -27,6 +27,7 @@ import {
   ArrowDown,
   Layers3,
 } from 'lucide-react'
+import HomeCTA from '../../components/HomeCTA'
 
 const journeys = [
   {
@@ -839,46 +840,7 @@ export default function HowItWorks() {
       </section>
 
 
-      {/* =========================================
-          FINAL CTA
-      ========================================= */}
-
-      <section className="px-6 py-24 lg:py-28">
-
-        <div className="relative mx-auto max-w-7xl overflow-hidden rounded-[35px] bg-[#C8103E] px-8 py-16 text-center md:px-16 md:py-20">
-
-          <div className="absolute -right-24 -top-24 h-80 w-80 rounded-full border-[45px] border-white/10" />
-
-          <div className="absolute -bottom-40 -left-20 h-80 w-80 rounded-full border-[45px] border-white/10" />
-
-          <div className="relative">
-
-            <span className="text-xs font-bold uppercase tracking-[3px] text-white/75">
-              Start Your Journey
-            </span>
-
-            <h2 className="mx-auto mt-6 max-w-3xl text-4xl font-extrabold leading-tight text-white md:text-5xl">
-              Let's connect the future of property.
-            </h2>
-
-            <p className="mx-auto mt-6 max-w-2xl text-sm leading-8 text-white/80 md:text-base">
-              Discover how Way 2 Soft brings property stakeholders,
-              applications and transactions together.
-            </p>
-
-            <Link
-              to="/about/contact"
-              className="mt-9 inline-flex items-center gap-3 rounded-full bg-white px-8 py-4 text-sm font-bold text-[#C8103E] shadow-xl transition-all duration-300 hover:-translate-y-1 hover:bg-slate-100"
-            >
-              Talk to Our Team
-              <ArrowUpRight size={18} />
-            </Link>
-
-          </div>
-
-        </div>
-
-      </section>
+      
 
     </main>
   )
